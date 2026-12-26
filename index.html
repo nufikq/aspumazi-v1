@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar di Aspumazi — Portal Literasi &amp; Numerasi</title>
+  <meta
+    name="description"
+    content="Belajar di Aspumazi — Portal Literasi &amp; Numerasi interaktif ramah anak untuk siswa kelas 1–6 dan Dasbor Guru."
+  />
+  <!-- Google Fonts dengan fallback sistem yang aman saat offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Container efek selebrasi bintang / konfeti ringan -->
+  <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+
+  <!-- Notifikasi Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ======================== HEADER & NAVIGASI UTAMA ======================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand" data-nav="beranda" aria-label="Beranda Belajar di Aspumazi - Portal Literasi dan Numerasi">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="48" height="48" rx="14" fill="#FBBF24" />
+            <path d="M11 16.5C11 14.8431 12.3431 13.5 14 13.5H22.5V34.5H14C12.3431 34.5 11 33.1569 11 31.5V16.5Z" fill="#1E3A8A" />
+            <path d="M37 16.5C37 14.8431 35.6569 13.5 34 13.5H25.5V34.5H34C35.6569 34.5 37 33.1569 37 31.5V16.5Z" fill="#FFFFFF" />
+            <path d="M24 13.5V34.5" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="31.5" cy="19.5" r="2.2" fill="#F59E0B" />
+            <path d="M28.5 25.5H34.5M28.5 29H33" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round" />
+            <path d="M14.5 20H19.5M14.5 24.5H19.5M14.5 29H18" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Belajar di Aspumazi</span>
+          <span class="brand-subtitle">Portal Literasi &amp; Numerasi</span>
+        </div>
+      </a>
+
+      <!-- Navigasi Desktop / Proyektor -->
+      <nav class="main-nav" aria-label="Menu Utama">
+        <button type="button" class="nav-link active" data-nav="beranda">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5" />
+          </svg>
+          <span>Beranda</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="literasi">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5v-13Z" />
+            <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5v-13Z" />
+          </svg>
+          <span>Pojok Literasi</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="numerasi">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="3" />
+            <path d="M8 7h8" />
+            <path d="M8 12h2M14 12h2M8 16h2M14 16h2" />
+          </svg>
+          <span>Pojok Numerasi</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="guru">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18" />
+            <path d="M7 15l4-4 3 3 5-6" />
+          </svg>
+          <span>Dasbor Guru</span>
+        </button>
+      </nav>
+
+      <!-- Aksi Kanan: Mode Proyektor & Profil Siswa -->
+      <div class="header-actions">
+        <button
+          type="button"
+          id="btn-projector-mode"
+          class="btn-icon-pill"
+          title="Perbesar tampilan agar nyaman dilihat di layar proyektor kelas"
+          aria-pressed="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="13" rx="2" />
+            <path d="M8 21h8M12 17v4" />
+          </svg>
+          <span class="hide-sm">Mode Proyektor</span>
+        </button>
+
+        <button type="button" id="btn-open-profile" class="student-pill" title="Ganti atau ubah profil siswa">
+          <span class="student-avatar" id="header-avatar">🎒</span>
+          <span class="student-pill-info">
+            <strong id="header-student-name">Pilih Siswa</strong>
+            <small id="header-student-class">Klik untuk masuk</small>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================== KONTEN UTAMA ======================== -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- ============================================================
+           VIEW 1: BERANDA
+           ============================================================ -->
+      <section id="view-beranda" class="view-section active" aria-labelledby="beranda-title">
+        <!-- Hero Banner -->
+        <div class="hero-card">
+          <div class="hero-decor" aria-hidden="true">
+            <span class="float-badge b1">📚</span>
+            <span class="float-badge b2">✨</span>
+            <span class="float-badge b3">🧮</span>
+          </div>
+          <div class="hero-content">
+            <div class="hero-chip">
+              <span>🏫</span>
+              <span>Gerakan Literasi &amp; Numerasi Sekolah</span>
+            </div>
+            <h1 id="beranda-title" class="hero-title">
+              Halo, <span id="hero-student-name" class="text-gold">Sahabat Hebat</span>! 👋
+            </h1>
+            <p class="hero-desc" id="hero-subtitle">
+              Selamat datang di <strong>Belajar di Aspumazi</strong>. Ayo membaca cerita seru dan berlatih berhitung setiap hari untuk mengumpulkan bintang prestasi!
+            </p>
+            <div class="hero-buttons">
+              <button type="button" class="btn btn-gold btn-lg" data-nav="literasi">
+                <span>📖</span> Mulai Membaca
+              </button>
+              <button type="button" class="btn btn-white-outline btn-lg" data-nav="numerasi">
+                <span>🧮</span> Latihan Numerasi
+              </button>
+              <button type="button" class="btn btn-ghost-light" id="hero-switch-student">
+                <span>👤</span> Ganti Nama / Kelas
+              </button>
+            </div>
+          </div>
+          <div class="hero-level-card">
+            <div class="level-badge-icon" id="beranda-badge-icon">🌟</div>
+            <div class="level-info">
+              <span class="level-label">Peringkat Belajarmu</span>
+              <strong class="level-name" id="beranda-badge-name">Penjelajah Pemula</strong>
+              <div class="progress-track light">
+                <div class="progress-fill gold" id="beranda-level-progress" style="width: 20%"></div>
+              </div>
+              <small id="beranda-level-hint">Kumpulkan 50 bintang untuk naik tingkat!</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Progres Belajar -->
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Ringkasan Progres Belajarmu</h2>
+            <p class="section-subtitle">Data tersimpan otomatis di perangkat ini untuk siswa yang sedang aktif.</p>
+          </div>
+          <span class="date-pill" id="today-date-label">Hari ini</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon blue">📚</div>
+            <div class="stat-body">
+              <span class="stat-label">Bacaan Selesai</span>
+              <strong class="stat-value" id="stat-bacaan">0</strong>
+              <span class="stat-note" id="stat-bacaan-note">dari 12 kartu bacaan</span>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon gold">🎯</div>
+            <div class="stat-body">
+              <span class="stat-label">Rata-rata Numerasi</span>
+              <strong class="stat-value" id="stat-numerasi">-</strong>
+              <span class="stat-note" id="stat-numerasi-note">Belum ada latihan</span>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon green">✅</div>
+            <div class="stat-body">
+              <span class="stat-label">Skor Pemahaman Bacaan</span>
+              <strong class="stat-value" id="stat-literasi-skor">-</strong>
+              <span class="stat-note" id="stat-literasi-note">Rata-rata 3 soal/bacaan</span>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon amber">⭐</div>
+            <div class="stat-body">
+              <span class="stat-label">Total Bintang Prestasi</span>
+              <strong class="stat-value" id="stat-bintang">0</strong>
+              <span class="stat-note">Terus kumpulkan setiap hari!</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Tantangan Harian -->
+        <div class="daily-challenge-box">
+          <div class="daily-header">
+            <div>
+              <span class="pill-gold">⚡ Misi Hari Ini</span>
+              <h2 class="section-title">Tantangan Harian Belajar di Aspumazi</h2>
+              <p class="section-subtitle">Selesaikan 3 tantangan ringan berikut agar kemampuan literasi &amp; numerasimu makin tajam!</p>
+            </div>
+            <div class="daily-progress-summary">
+              <strong id="daily-done-count">0 / 3 Selesai</strong>
+              <div class="progress-track">
+                <div class="progress-fill green" id="daily-progress-bar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="daily-challenges-grid" class="challenge-grid">
+            <!-- Diisi dinamis oleh app.js -->
+          </div>
+
+          <!-- Panel Mini Kuis Bonus Harian (expandable) -->
+          <div id="bonus-quiz-panel" class="bonus-quiz-panel hidden" aria-live="polite">
+            <div class="bonus-quiz-header">
+              <h3>⭐ Teka-Teki Kilat Hari Ini</h3>
+              <button type="button" class="btn-close-sm" id="btn-close-bonus" aria-label="Tutup teka-teki">&times;</button>
+            </div>
+            <p id="bonus-question-text" class="bonus-question"></p>
+            <div id="bonus-options" class="bonus-options"></div>
+            <div id="bonus-feedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Rekomendasi Belajar Sesuai Kelas -->
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Rekomendasi Untuk <span id="rekomendasi-kelas-label">Kelasmu</span></h2>
+            <p class="section-subtitle">Langsung pilih bacaan atau latihan yang sesuai dengan jenjang kelasmu.</p>
+          </div>
+          <button type="button" class="btn btn-outline-blue btn-sm" data-nav="literasi">Lihat Semua Bacaan →</button>
+        </div>
+        <div id="beranda-rekomendasi-grid" class="rekomendasi-grid">
+          <!-- Diisi dinamis oleh app.js -->
+        </div>
+      </section>
+
+      <!-- ============================================================
+           VIEW 2: POJOK LITERASI
+           ============================================================ -->
+      <section id="view-literasi" class="view-section" aria-labelledby="literasi-title">
+        <div class="page-banner literasi-banner">
+          <div>
+            <span class="pill-gold">📖 Pojok Literasi Berjenjang</span>
+            <h1 id="literasi-title" class="page-title">Ayo Membaca Cerita &amp; Pengetahuan Seru!</h1>
+            <p class="page-desc">
+              Pilih kartu bacaan sesuai kelasmu (Kelas 1–6), jawab 3 soal pemahaman, lalu klik tombol <strong>"Sudah Dibaca"</strong> untuk merekap prestasimu.
+            </p>
+          </div>
+          <div class="banner-badge-box">
+            <span class="big-emoji">📚</span>
+            <div>
+              <strong id="literasi-summary-count">0 / 12</strong>
+              <small>Bacaan Tuntas</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Kelas, Kategori & Pencarian -->
+        <div class="filter-panel">
+          <div class="filter-group">
+            <span class="filter-label">Pilih Jenjang Kelas:</span>
+            <div class="chip-row" id="literasi-kelas-filters" role="group" aria-label="Filter Kelas Literasi">
+              <button type="button" class="chip active" data-kelas="semua">Semua Kelas</button>
+              <button type="button" class="chip" data-kelas="1">Kelas 1</button>
+              <button type="button" class="chip" data-kelas="2">Kelas 2</button>
+              <button type="button" class="chip" data-kelas="3">Kelas 3</button>
+              <button type="button" class="chip" data-kelas="4">Kelas 4</button>
+              <button type="button" class="chip" data-kelas="5">Kelas 5</button>
+              <button type="button" class="chip" data-kelas="6">Kelas 6</button>
+            </div>
+          </div>
+
+          <div class="filter-subrow">
+            <div class="chip-row" id="literasi-kategori-filters" role="group" aria-label="Filter Kategori Bacaan">
+              <button type="button" class="chip chip-soft active" data-kategori="semua">Semua Jenis</button>
+              <button type="button" class="chip chip-soft" data-kategori="Cerita Pendek">📖 Cerita Pendek</button>
+              <button type="button" class="chip chip-soft" data-kategori="Teks Informasi">🔎 Teks Informasi</button>
+            </div>
+
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input type="search" id="literasi-search" placeholder="Cari judul bacaan..." aria-label="Cari judul bacaan" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Kartu Bacaan -->
+        <div id="literasi-grid" class="reading-grid">
+          <!-- Diisi dinamis oleh app.js -->
+        </div>
+      </section>
+
+      <!-- ============================================================
+           VIEW 3: POJOK NUMERASI
+           ============================================================ -->
+      <section id="view-numerasi" class="view-section" aria-labelledby="numerasi-title">
+        <div class="page-banner numerasi-banner">
+          <div>
+            <span class="pill-gold">🧮 Pojok Numerasi Interaktif</span>
+            <h1 id="numerasi-title" class="page-title">Latihan Matematika Dasar &amp; Soal Cerita</h1>
+            <p class="page-desc">
+              Asah kemampuan operasi hitung, pecahan, dan soal cerita harian dengan umpan balik langsung serta skor otomatis!
+            </p>
+          </div>
+          <div class="banner-badge-box">
+            <span class="big-emoji">🏆</span>
+            <div>
+              <strong id="numerasi-banner-avg">-</strong>
+              <small>Rata-rata Skormu</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 1: Pilih Kelas & Topik -->
+        <div id="numerasi-setup" class="numerasi-setup">
+          <div class="setup-card">
+            <div class="setup-step">
+              <h3>1. Pilih Jenjang Kelas</h3>
+              <div class="kelas-selector-grid" id="numerasi-kelas-selector">
+                <button type="button" class="kelas-btn" data-kelas="1"><span>1️⃣</span><strong>Kelas 1</strong></button>
+                <button type="button" class="kelas-btn" data-kelas="2"><span>2️⃣</span><strong>Kelas 2</strong></button>
+                <button type="button" class="kelas-btn" data-kelas="3"><span>3️⃣</span><strong>Kelas 3</strong></button>
+                <button type="button" class="kelas-btn" data-kelas="4"><span>4️⃣</span><strong>Kelas 4</strong></button>
+                <button type="button" class="kelas-btn" data-kelas="5"><span>5️⃣</span><strong>Kelas 5</strong></button>
+                <button type="button" class="kelas-btn" data-kelas="6"><span>6️⃣</span><strong>Kelas 6</strong></button>
+              </div>
+            </div>
+
+            <div class="setup-step">
+              <h3>2. Pilih Topik Latihan</h3>
+              <div class="topic-grid" id="numerasi-topic-selector">
+                <button type="button" class="topic-card active" data-topik="Semua Topik">
+                  <span class="topic-emoji">🎯</span>
+                  <strong>Semua Topik</strong>
+                  <small>Paket lengkap operasi hitung, pecahan &amp; soal cerita</small>
+                </button>
+                <button type="button" class="topic-card" data-topik="Operasi Hitung">
+                  <span class="topic-emoji">➕</span>
+                  <strong>Operasi Hitung</strong>
+                  <small>Tambah, kurang, kali, bagi &amp; hitung campuran</small>
+                </button>
+                <button type="button" class="topic-card" data-topik="Pecahan">
+                  <span class="topic-emoji">🍕</span>
+                  <strong>Pecahan</strong>
+                  <small>Konsep pecahan, desimal &amp; persen</small>
+                </button>
+                <button type="button" class="topic-card" data-topik="Soal Cerita Harian">
+                  <span class="topic-emoji">🛒</span>
+                  <strong>Soal Cerita Harian</strong>
+                  <small>Matematika dalam kehidupan sehari-hari</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="setup-footer">
+              <div class="setup-meta">
+                <span id="numerasi-ready-info">Siap mengerjakan 6 soal latihan Kelas 1 — Semua Topik</span>
+              </div>
+              <button type="button" id="btn-start-numerasi" class="btn btn-gold btn-lg">
+                <span>🚀</span> Mulai Latihan Sekarang!
+              </button>
+            </div>
+          </div>
+
+          <!-- Riwayat Singkat Latihan Siswa Aktif -->
+          <div class="history-card">
+            <h3>🕒 Riwayat Latihan Terakhirmu</h3>
+            <div id="numerasi-history-list" class="history-list">
+              <!-- Diisi dinamis -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Sesi Kuis Interaktif -->
+        <div id="numerasi-quiz" class="quiz-container hidden" aria-live="polite">
+          <div class="quiz-topbar">
+            <button type="button" id="btn-exit-quiz" class="btn btn-outline-blue btn-sm">← Ganti Topik</button>
+            <div class="quiz-badges">
+              <span class="badge badge-blue" id="quiz-kelas-badge">Kelas 1</span>
+              <span class="badge badge-gold" id="quiz-topik-badge">Operasi Hitung</span>
+            </div>
+            <div class="quiz-live-score">
+              Skor Sementara: <strong id="quiz-live-score-val">0</strong>
+            </div>
+          </div>
+
+          <div class="quiz-progress-wrap">
+            <div class="quiz-progress-text">
+              <span id="quiz-counter">Soal 1 dari 6</span>
+              <span id="quiz-correct-count">Benar: 0</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill gold" id="quiz-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="quiz-question-card">
+            <div id="quiz-visual" class="quiz-visual-box"></div>
+            <h2 id="quiz-question-text" class="quiz-question-title"></h2>
+            <div id="quiz-options" class="quiz-options-grid"></div>
+
+            <!-- Umpan Balik Langsung -->
+            <div id="quiz-feedback" class="feedback-box hidden"></div>
+
+            <div class="quiz-nav-actions">
+              <button type="button" id="btn-next-question" class="btn btn-blue btn-lg hidden">
+                Soal Berikutnya →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Layar Hasil Skor Otomatis -->
+        <div id="numerasi-result" class="result-card hidden" aria-live="polite">
+          <div class="result-trophy" id="result-emoji">🏆</div>
+          <span class="pill-gold" id="result-meta-badge">Kelas 1 • Semua Topik</span>
+          <h2 id="result-headline" class="result-headline">Luar Biasa!</h2>
+          <p id="result-message" class="result-message"></p>
+
+          <div class="result-score-ring">
+            <span class="result-score-label">Skor Akhir</span>
+            <strong id="result-score-number">100</strong>
+          </div>
+
+          <div class="result-stats-row">
+            <div class="result-mini-stat">
+              <strong id="result-benar">6</strong>
+              <span>Benar</span>
+            </div>
+            <div class="result-mini-stat">
+              <strong id="result-salah">0</strong>
+              <span>Perlu Belajar Lagi</span>
+            </div>
+            <div class="result-mini-stat">
+              <strong id="result-bintang">+20 ⭐</strong>
+              <span>Bintang Diraih</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" id="btn-retry-numerasi" class="btn btn-gold btn-lg">🔄 Ulangi Latihan Ini</button>
+            <button type="button" id="btn-back-setup" class="btn btn-outline-blue btn-lg">📚 Pilih Topik / Kelas Lain</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           VIEW 4: DASBOR GURU
+           ============================================================ -->
+      <section id="view-guru" class="view-section" aria-labelledby="guru-title">
+        <div class="page-banner guru-banner">
+          <div>
+            <span class="pill-gold">👩‍🏫 Dasbor Rekap Guru</span>
+            <h1 id="guru-title" class="page-title">Pemantauan Progres Literasi &amp; Numerasi</h1>
+            <p class="page-desc">
+              Pantau jumlah bacaan selesai dan rata-rata skor numerasi seluruh siswa Belajar di Aspumazi per kelas, lalu ekspor laporan ke CSV untuk Excel.
+            </p>
+          </div>
+          <div class="guru-top-actions">
+            <button type="button" id="btn-export-csv" class="btn btn-gold btn-lg">
+              <span>📥</span> Ekspor Rekap CSV
+            </button>
+            <button type="button" id="btn-guru-add-student" class="btn btn-white-outline">
+              <span>➕</span> Tambah Siswa
+            </button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Statistik Kelas -->
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon blue">👥</div>
+            <div class="stat-body">
+              <span class="stat-label">Jumlah Siswa</span>
+              <strong class="stat-value" id="guru-stat-siswa">0</strong>
+              <span class="stat-note" id="guru-stat-filter-note">Semua kelas</span>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon green">📖</div>
+            <div class="stat-body">
+              <span class="stat-label">Total Bacaan Selesai</span>
+              <strong class="stat-value" id="guru-stat-bacaan">0</strong>
+              <span class="stat-note">Akumulasi rekap "Sudah Dibaca"</span>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon gold">📊</div>
+            <div class="stat-body">
+              <span class="stat-label">Rata-rata Numerasi</span>
+              <strong class="stat-value" id="guru-stat-numerasi">-</strong>
+              <span class="stat-note">Dari siswa yang sudah berlatih</span>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon amber">🏅</div>
+            <div class="stat-body">
+              <span class="stat-label">Siswa Paling Aktif</span>
+              <strong class="stat-value stat-value-sm" id="guru-stat-top">-</strong>
+              <span class="stat-note" id="guru-stat-top-note">Berdasarkan total bintang</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Filter Kelas & Kontrol Tabel -->
+        <div class="filter-panel">
+          <div class="filter-group">
+            <span class="filter-label">Filter Per Kelas:</span>
+            <div class="chip-row" id="guru-kelas-filters" role="group" aria-label="Filter Kelas Dasbor Guru">
+              <button type="button" class="chip active" data-kelas="semua">Semua Kelas</button>
+              <button type="button" class="chip" data-kelas="1">Kelas 1</button>
+              <button type="button" class="chip" data-kelas="2">Kelas 2</button>
+              <button type="button" class="chip" data-kelas="3">Kelas 3</button>
+              <button type="button" class="chip" data-kelas="4">Kelas 4</button>
+              <button type="button" class="chip" data-kelas="5">Kelas 5</button>
+              <button type="button" class="chip" data-kelas="6">Kelas 6</button>
+            </div>
+          </div>
+
+          <div class="filter-subrow">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input type="search" id="guru-search" placeholder="Cari nama siswa..." aria-label="Cari nama siswa" />
+            </div>
+
+            <div class="guru-controls-right">
+              <label for="guru-sort" class="sr-only">Urutkan siswa</label>
+              <select id="guru-sort" class="select-input">
+                <option value="kelas">Urutkan: Kelas (1–6)</option>
+                <option value="nama">Urutkan: Nama (A–Z)</option>
+                <option value="bacaan">Urutkan: Bacaan Terbanyak</option>
+                <option value="numerasi">Urutkan: Skor Numerasi Tertinggi</option>
+              </select>
+
+              <button type="button" id="btn-reset-demo" class="btn btn-outline-danger btn-sm" title="Kembalikan data ke contoh awal">
+                Reset Data Demo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Rekap Siswa -->
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="rekap-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Siswa</th>
+                  <th>Kelas</th>
+                  <th>Bacaan Selesai</th>
+                  <th>Rata-rata Literasi</th>
+                  <th>Rata-rata Numerasi</th>
+                  <th>Bintang</th>
+                  <th>Aktivitas Terakhir</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="guru-table-body">
+                <!-- Diisi dinamis oleh app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Belajar di Aspumazi — Portal Literasi &amp; Numerasi</strong> — Dirancang ramah anak untuk layar HP &amp; proyektor kelas.
+      </p>
+      <p class="footer-note">
+        Penyimpanan lokal aktif (<code>localStorage</code>). Data teks bacaan &amp; bank soal dapat ditambah di file <code>data.js</code>.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ======================== NAVIGASI BAWAH KHUSUS HP ======================== -->
+  <nav class="mobile-bottom-nav" aria-label="Navigasi Cepat Ponsel">
+    <button type="button" class="mobile-nav-item active" data-nav="beranda">
+      <span>🏠</span>
+      <small>Beranda</small>
+    </button>
+    <button type="button" class="mobile-nav-item" data-nav="literasi">
+      <span>📖</span>
+      <small>Literasi</small>
+    </button>
+    <button type="button" class="mobile-nav-item" data-nav="numerasi">
+      <span>🧮</span>
+      <small>Numerasi</small>
+    </button>
+    <button type="button" class="mobile-nav-item" data-nav="guru">
+      <span>📊</span>
+      <small>Guru</small>
+    </button>
+  </nav>
+
+  <!-- ======================== MODAL 1: RUANG BACA LITERASI ======================== -->
+  <div id="modal-reader" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+    <div class="modal-dialog modal-reader">
+      <div class="reader-topbar">
+        <button type="button" class="btn btn-outline-blue btn-sm" id="btn-close-reader">← Tutup Bacaan</button>
+        <div class="reader-font-controls" aria-label="Atur ukuran huruf bacaan">
+          <span>Ukuran Teks:</span>
+          <button type="button" class="font-btn" id="btn-font-dec" title="Perkecil huruf">A-</button>
+          <button type="button" class="font-btn" id="btn-font-reset" title="Ukuran normal">A</button>
+          <button type="button" class="font-btn" id="btn-font-inc" title="Perbesar huruf (cocok untuk proyektor)">A+</button>
+        </div>
+      </div>
+
+      <div class="reader-body">
+        <div class="reader-header">
+          <div class="reader-badges">
+            <span class="badge badge-blue" id="reader-kelas">Kelas 1</span>
+            <span class="badge badge-gold" id="reader-kategori">Cerita Pendek</span>
+            <span class="badge badge-soft" id="reader-waktu">⏱️ 2 menit</span>
+          </div>
+          <div class="reader-title-row">
+            <span class="reader-emoji" id="reader-emoji">🐱</span>
+            <h2 id="reader-title" class="reader-title">Judul Bacaan</h2>
+          </div>
+        </div>
+
+        <article id="reader-text-content" class="reader-article">
+          <!-- Paragraf bacaan -->
+        </article>
+
+        <!-- Kosakata Baru -->
+        <div id="reader-kosakata-box" class="kosakata-box hidden">
+          <h3>💡 Kosakata Baru</h3>
+          <ul id="reader-kosakata-list"></ul>
+        </div>
+
+        <!-- 3 Soal Pemahaman -->
+        <div class="comprehension-section">
+          <div class="comprehension-header">
+            <h3>📝 3 Soal Pemahaman Bacaan</h3>
+            <span class="badge badge-soft" id="reader-quiz-status">0 / 3 terjawab</span>
+          </div>
+          <div id="reader-questions-container" class="comprehension-list">
+            <!-- 3 soal pemahaman diisi dinamis -->
+          </div>
+        </div>
+
+        <!-- Tombol Rekap Sudah Dibaca -->
+        <div class="reader-recap-box">
+          <div class="recap-info">
+            <strong id="recap-status-title">Sudah selesai membaca dan menjawab soal?</strong>
+            <p id="recap-status-desc">Klik tombol di samping untuk mencatat bacaan ini ke progres belajarmu dan Dasbor Guru.</p>
+          </div>
+          <button type="button" id="btn-mark-read" class="btn btn-gold btn-lg">
+            <span>✅</span> Sudah Dibaca
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODAL 2: PROFIL / GANTI SISWA ======================== -->
+  <div id="modal-profile" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="profile-modal-title">👤 Profil Siswa Aktif</h2>
+        <button type="button" class="btn-close-sm" id="btn-close-profile" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-lead">Masukkan nama dan kelasmu agar semua bacaan dan skor latihan terekam otomatis di Dasbor Guru.</p>
+
+        <form id="profile-form" class="form-stack">
+          <div class="form-field">
+            <label for="input-student-name">Nama Lengkap Siswa</label>
+            <input type="text" id="input-student-name" required maxlength="45" placeholder="Contoh: Raka Pratama" />
+          </div>
+          <div class="form-field">
+            <label for="input-student-class">Kelas</label>
+            <select id="input-student-class" required>
+              <option value="1">Kelas 1</option>
+              <option value="2">Kelas 2</option>
+              <option value="3">Kelas 3</option>
+              <option value="4">Kelas 4</option>
+              <option value="5">Kelas 5</option>
+              <option value="6">Kelas 6</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-blue btn-block">Simpan &amp; Mulai Belajar</button>
+        </form>
+
+        <div class="quick-switch-section">
+          <span class="quick-switch-label">Atau pilih siswa yang sudah terdaftar:</span>
+          <div id="quick-student-list" class="quick-student-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODAL 3: DETAIL SISWA (DASBOR GURU) ======================== -->
+  <div id="modal-student-detail" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="detail-student-title">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <h2 id="detail-student-title">Detail Aktivitas Siswa</h2>
+        <button type="button" class="btn-close-sm" id="btn-close-detail" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="detail-student-body" class="modal-body">
+        <!-- Diisi dinamis -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Data JSON dan Logika Aplikasi -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
